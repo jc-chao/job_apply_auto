@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Autofill (POC)",
+  "version": "0.1.0",
+  "description": "Fills job application form fields from a profile stored locally in the browser.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

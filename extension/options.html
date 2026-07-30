@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Autofill profile</title>
+    <style>
+      body {
+        font: 14px system-ui, sans-serif;
+        max-width: 480px;
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      h2 {
+        font-size: 14px;
+        margin-top: 24px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 4px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      input {
+        width: 100%;
+        padding: 6px;
+        box-sizing: border-box;
+        margin-top: 2px;
+      }
+      input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+      .toggleLabel {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: normal;
+      }
+      .hint {
+        color: #666;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      #actions,
+      #learnedActions {
+        margin-top: 20px;
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      #saveStatus {
+        margin-top: 10px;
+        color: #2e7d32;
+      }
+      #learnedList {
+        margin-top: 8px;
+      }
+      .learnedHost {
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .learnedRow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        padding: 2px 0;
+      }
+      .learnedText {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .learnedRow button {
+        padding: 0 8px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Autofill profile</h1>
+    <p>Stored only in this browser (chrome.storage.local) &mdash; never sent anywhere.</p>
+
+    <h2>Personal</h2>
+    <label>First name <input id="firstName" /></label>
+    <label>Last name <input id="lastName" /></label>
+    <label>Email <input id="email" type="email" /></label>
+    <label>Phone <input id="phone" type="tel" /></label>
+    <label>City <input id="city" /></label>
+    <label>State <input id="state" /></label>
+    <label>Country <input id="country" /></label>
+
+    <h2>Links</h2>
+    <label>LinkedIn <input id="linkedin" type="url" /></label>
+    <label>GitHub <input id="github" type="url" /></label>
+    <label>Portfolio <input id="portfolio" type="url" /></label>
+    <label>Website <input id="website" type="url" /></label>
+
+    <div id="actions">
+      <button id="saveBtn">Save</button>
+      <button id="exportBtn">Export JSON</button>
+      <button id="importBtn">Import JSON</button>
+      <input id="importFile" type="file" accept="application/json" style="display: none" />
+    </div>
+    <div id="saveStatus"></div>
+
+    <h2>Record mode</h2>
+    <label class="toggleLabel">
+      <input id="recordModeToggle" type="checkbox" />
+      Remember values I type into fields the profile above doesn't cover
+    </label>
+    <p class="hint">
+      When on, typing into a field with no profile match saves that value (per website) so
+      "Fill this page" recalls it automatically next time. Off disables this capture entirely.
+    </p>
+
+    <h2>Learned fields</h2>
+    <div id="learnedList"></div>
+    <div id="learnedActions">
+      <button id="clearLearnedBtn" type="button">Clear all learned fields</button>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
