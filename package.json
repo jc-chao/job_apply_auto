@@ -1,0 +1,14 @@
+{
+  "name": "form-autofill",
+  "private": true,
+  "type": "module",
+  "description": "Dev tooling for the extension/ Chrome extension: tests (jsdom), store asset rendering, and packaging. The extension itself ships as plain JS with zero dependencies; nothing here is loaded into the browser.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "assets": "node scripts/build-assets.mjs",
+    "package": "npm test && bash scripts/package.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}

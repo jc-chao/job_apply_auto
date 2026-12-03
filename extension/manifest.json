@@ -1,11 +1,25 @@
 {
   "manifest_version": 3,
-  "name": "Job Application Autofill (POC)",
-  "version": "0.1.0",
-  "description": "Fills job application form fields from a profile stored locally in the browser.",
+  "name": "Form Autofill",
+  "short_name": "Form Autofill",
+  "version": "1.0.0",
+  "description": "Fill any web form in one click from a profile stored only in your browser. Never submits for you.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": ["storage", "activeTab", "scripting"],
+  "optional_host_permissions": ["<all_urls>"],
   "action": {
-    "default_popup": "popup.html"
+    "default_title": "Form Autofill",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
   },
   "options_page": "options.html"
 }

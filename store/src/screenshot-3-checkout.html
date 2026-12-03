@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="shot.css">
+<script src="demo-profile.js"></script>
+<script src="demo-harness.js"></script>
+<style>
+  .side { position: absolute; right: 40px; top: 120px; width: 300px; }
+  .side h3 { margin: 0 0 10px; font-size: 15px; }
+  .side ul { margin: 0; padding: 0; list-style: none; }
+  .side li { padding: 9px 12px; margin-bottom: 8px; background: #f3f5fb; border-radius: 8px; font-size: 14px; }
+  .side li b { color: #2f5bea; margin-right: 6px; }
+</style>
+</head><body>
+<div class="caption">
+  <h1>Addresses, dropdowns and dates too</h1>
+  <p>Picks the right option in &lt;select&gt; menus and works inside embedded forms.</p>
+</div>
+<div class="window">
+  <div class="chrome-bar"><i></i><i></i><i></i><div class="url">shop.harborlight.example/checkout/shipping</div><div class="ext"><img src="icon.svg" alt=""></div></div>
+  <div class="page">
+    <h2>Shipping details</h2>
+    <p class="sub">Step 2 of 3</p>
+    <form class="demo" style="max-width: 560px">
+      <label class="wide">Full name <input id="name" autocomplete="name"></label>
+      <label class="wide">Street address <input id="a1" autocomplete="shipping address-line1"></label>
+      <label>Apt, suite, unit <input id="a2" autocomplete="shipping address-line2"></label>
+      <label>City <input id="city" autocomplete="shipping address-level2"></label>
+      <label>State
+        <select id="st" autocomplete="shipping address-level1">
+          <option value="">Select a state</option>
+          <option value="CA">California</option><option value="NY">New York</option>
+          <option value="OR">Oregon</option><option value="WA">Washington</option>
+        </select>
+      </label>
+      <label>ZIP code <input id="zip" autocomplete="shipping postal-code"></label>
+      <label>Country
+        <select id="ctry" autocomplete="shipping country">
+          <option value="">Choose&hellip;</option>
+          <option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="US">United States</option>
+        </select>
+      </label>
+      <label>Phone <input id="tel" type="tel"></label>
+    </form>
+  </div>
+  <div class="side">
+    <h3>Works with</h3>
+    <ul>
+      <li><b>&#10003;</b>Text fields &amp; textareas</li>
+      <li><b>&#10003;</b>Dropdown menus</li>
+      <li><b>&#10003;</b>Date pickers</li>
+      <li><b>&#10003;</b>Forms inside iframes</li>
+      <li><b>&#10003;</b>Your own custom answers</li>
+    </ul>
+  </div>
+</div>
+<script src="../../extension/field-map.js"></script>
+<script src="../../extension/content.js"></script>
+</body></html>

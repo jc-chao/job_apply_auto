@@ -1,12 +1,11 @@
-const FIELDS = ["firstName", "lastName", "email", "phone", "city", "state", "country"];
-const LINKS = ["linkedin", "github", "portfolio", "website"];
+// Every profile input on the page carries data-section="personal|work|links"
+// and an id matching its key in that section of the stored profile.
+const INPUTS = Array.from(document.querySelectorAll("input[data-section]"));
+const SECTIONS = [...new Set(INPUTS.map((el) => el.dataset.section))];
 
 function populateForm(profile) {
-  for (const key of FIELDS) {
-    document.getElementById(key).value = profile?.personal?.[key] ?? "";
-  }
-  for (const key of LINKS) {
-    document.getElementById(key).value = profile?.links?.[key] ?? "";
+  for (const el of INPUTS) {
+    el.value = profile?.[el.dataset.section]?.[el.id] ?? "";
   }
 }
 
@@ -16,23 +15,17 @@ async function loadProfile() {
 }
 
 function readForm() {
-  const personal = {};
-  for (const key of FIELDS) {
-    const value = document.getElementById(key).value.trim();
-    if (value) personal[key] = value;
+  const sections = Object.fromEntries(SECTIONS.map((s) => [s, {}]));
+  for (const el of INPUTS) {
+    const value = el.value.trim();
+    if (value) sections[el.dataset.section][el.id] = value;
   }
-  const links = {};
-  for (const key of LINKS) {
-    const value = document.getElementById(key).value.trim();
-    if (value) links[key] = value;
-  }
-  return { personal, links };
+  return sections;
 }
 
 document.getElementById("saveBtn").addEventListener("click", async () => {
   const { profile: existing } = await chrome.storage.local.get("profile");
-  const { personal, links } = readForm();
-  const profile = { ...existing, personal, links };
+  const profile = { ...existing, ...readForm() };
   await chrome.storage.local.set({ profile });
 
   const statusEl = document.getElementById("saveStatus");
@@ -135,6 +128,12 @@ async function renderLearnedFields() {
 document.getElementById("clearLearnedBtn").addEventListener("click", async () => {
   await chrome.storage.local.set({ learnedFields: {} });
   renderLearnedFields();
+});
+
+// Record mode saves from the job page's tab, so keep this list current
+// while the options page is open instead of only on load.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && "learnedFields" in changes) renderLearnedFields();
 });
 
 loadProfile();
