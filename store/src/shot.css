@@ -1,0 +1,41 @@
+/* Shared layout for store screenshots (1280x800) and promo tiles. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1c2330;
+  background: linear-gradient(135deg, #e9eeff 0%, #f6f7fb 55%, #fff6dc 100%);
+  overflow: hidden;
+}
+.caption { padding: 40px 90px 0; }
+.caption h1 { font-size: 36px; margin: 0; letter-spacing: -0.02em; }
+.caption p { font-size: 18px; color: #4b5466; margin: 6px 0 0; }
+.window {
+  position: absolute; left: 90px; right: 90px; top: 170px; bottom: 0;
+  background: #fff; border-radius: 12px 12px 0 0;
+  box-shadow: 0 20px 60px rgba(30, 50, 120, 0.18), 0 0 0 1px rgba(30, 50, 120, 0.08);
+  overflow: hidden;
+}
+.chrome-bar { height: 44px; background: #eef0f4; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+.chrome-bar i { width: 12px; height: 12px; border-radius: 50%; background: #d3d7de; }
+.chrome-bar .url { margin-left: 16px; flex: 0 1 460px; background: #fff; border-radius: 16px; padding: 5px 14px; font-size: 13px; color: #5d6675; }
+.chrome-bar .ext { margin-left: auto; width: 26px; height: 26px; border-radius: 6px; background: #dfe5ff; display: grid; place-items: center; }
+.chrome-bar .ext img { width: 18px; height: 18px; }
+.page { padding: 26px 40px; }
+.page h2 { margin: 0 0 4px; font-size: 22px; }
+.page .sub { margin: 0 0 18px; color: #5d6675; }
+form.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; max-width: 640px; }
+form.demo .wide { grid-column: 1 / -1; }
+form.demo label { display: block; font-size: 13px; font-weight: 600; color: #333a47; }
+form.demo input, form.demo select, form.demo textarea {
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; font-weight: 400;
+  padding: 7px 9px; border: 1px solid #c9ced7; border-radius: 6px; background: #fff; color: #1c2330;
+}
+form.demo textarea { height: 38px; resize: none; }
+iframe.popup {
+  position: absolute; top: 52px; right: 14px; width: 308px; height: 236px; border: 0;
+  border-radius: 10px; background: #f6f7f9;
+  box-shadow: 0 12px 40px rgba(20, 30, 60, 0.28), 0 0 0 1px rgba(20, 30, 60, 0.1);
+}
+.legend { display: flex; gap: 18px; font-size: 13px; color: #4b5466; margin-top: 14px; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--c); }

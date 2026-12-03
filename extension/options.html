@@ -2,37 +2,67 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Autofill profile</title>
+    <title>Form Autofill – Profile</title>
+    <link rel="stylesheet" href="styles.css" />
     <style>
       body {
-        font: 14px system-ui, sans-serif;
-        max-width: 480px;
+        max-width: 640px;
         margin: 32px auto;
-        padding: 0 16px;
+        padding: 0 16px 48px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header img {
+        width: 40px;
+        height: 40px;
       }
       h1 {
-        font-size: 18px;
+        font-size: 20px;
+        margin: 0;
+      }
+      .lede {
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 4px 16px 16px;
+        margin-top: 16px;
       }
       h2 {
         font-size: 14px;
-        margin-top: 24px;
-        border-bottom: 1px solid #ccc;
-        padding-bottom: 4px;
+        margin: 12px 0 4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 12px;
+      }
+      .grid .wide {
+        grid-column: 1 / -1;
+      }
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
       }
       label {
         display: block;
         margin-top: 10px;
         font-weight: 600;
+        font-size: 13px;
       }
-      input {
+      label input,
+      label select {
+        display: block;
         width: 100%;
-        padding: 6px;
-        box-sizing: border-box;
-        margin-top: 2px;
-      }
-      input[type="checkbox"] {
-        width: auto;
-        margin: 0;
+        margin-top: 4px;
+        font-weight: normal;
       }
       .toggleLabel {
         display: flex;
@@ -40,24 +70,24 @@
         gap: 8px;
         font-weight: normal;
       }
+      .toggleLabel input {
+        width: auto;
+        margin: 0;
+      }
       .hint {
-        color: #666;
+        color: var(--muted);
         font-size: 12px;
-        margin-top: 4px;
+        margin: 6px 0 0;
       }
-      #actions,
-      #learnedActions {
-        margin-top: 20px;
+      .actions {
+        margin-top: 16px;
         display: flex;
+        flex-wrap: wrap;
         gap: 8px;
-      }
-      button {
-        padding: 8px 14px;
-        cursor: pointer;
+        align-items: center;
       }
       #saveStatus {
-        margin-top: 10px;
-        color: #2e7d32;
+        color: var(--ok);
       }
       #learnedList {
         margin-top: 8px;
@@ -86,47 +116,93 @@
     </style>
   </head>
   <body>
-    <h1>Autofill profile</h1>
-    <p>Stored only in this browser (chrome.storage.local) &mdash; never sent anywhere.</p>
+    <header>
+      <img src="icons/icon-128.png" alt="" />
+      <div>
+        <h1>Form Autofill profile</h1>
+        <p class="lede">Stored only in this browser (chrome.storage.local) &mdash; never sent anywhere. Every field is optional.</p>
+      </div>
+    </header>
 
-    <h2>Personal</h2>
-    <label>First name <input id="firstName" /></label>
-    <label>Last name <input id="lastName" /></label>
-    <label>Email <input id="email" type="email" /></label>
-    <label>Phone <input id="phone" type="tel" /></label>
-    <label>City <input id="city" /></label>
-    <label>State <input id="state" /></label>
-    <label>Country <input id="country" /></label>
+    <section>
+      <h2>Personal</h2>
+      <div class="grid">
+        <label>First name <input data-section="personal" id="firstName" autocomplete="given-name" /></label>
+        <label>Last name <input data-section="personal" id="lastName" autocomplete="family-name" /></label>
+        <label>Middle name <input data-section="personal" id="middleName" autocomplete="additional-name" /></label>
+        <label>Date of birth <input data-section="personal" id="birthday" type="date" autocomplete="bday" /></label>
+        <label>Email <input data-section="personal" id="email" type="email" autocomplete="email" /></label>
+        <label>Phone <input data-section="personal" id="phone" type="tel" autocomplete="tel" /></label>
+        <label
+          >Gender
+          <input data-section="personal" id="gender" list="genderOptions" autocomplete="sex" />
+          <datalist id="genderOptions">
+            <option value="Female"></option>
+            <option value="Male"></option>
+            <option value="Non-binary"></option>
+            <option value="Prefer not to say"></option>
+          </datalist>
+        </label>
+      </div>
+    </section>
 
-    <h2>Links</h2>
-    <label>LinkedIn <input id="linkedin" type="url" /></label>
-    <label>GitHub <input id="github" type="url" /></label>
-    <label>Portfolio <input id="portfolio" type="url" /></label>
-    <label>Website <input id="website" type="url" /></label>
+    <section>
+      <h2>Address</h2>
+      <div class="grid">
+        <label class="wide">Address line 1 <input data-section="personal" id="addressLine1" autocomplete="address-line1" /></label>
+        <label class="wide">Address line 2 <input data-section="personal" id="addressLine2" autocomplete="address-line2" /></label>
+        <label>City <input data-section="personal" id="city" autocomplete="address-level2" /></label>
+        <label>State / province <input data-section="personal" id="state" autocomplete="address-level1" /></label>
+        <label>ZIP / postal code <input data-section="personal" id="postalCode" autocomplete="postal-code" /></label>
+        <label>Country <input data-section="personal" id="country" autocomplete="country-name" /></label>
+      </div>
+    </section>
 
-    <div id="actions">
-      <button id="saveBtn">Save</button>
+    <section>
+      <h2>Work</h2>
+      <div class="grid">
+        <label>Company / organization <input data-section="work" id="company" autocomplete="organization" /></label>
+        <label>Job title <input data-section="work" id="jobTitle" autocomplete="organization-title" /></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div class="grid">
+        <label>Website <input data-section="links" id="website" type="url" /></label>
+        <label>LinkedIn <input data-section="links" id="linkedin" type="url" /></label>
+        <label>GitHub <input data-section="links" id="github" type="url" /></label>
+        <label>Portfolio <input data-section="links" id="portfolio" type="url" /></label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary">Save</button>
       <button id="exportBtn">Export JSON</button>
       <button id="importBtn">Import JSON</button>
-      <input id="importFile" type="file" accept="application/json" style="display: none" />
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <span id="saveStatus" role="status"></span>
     </div>
-    <div id="saveStatus"></div>
 
-    <h2>Record mode</h2>
-    <label class="toggleLabel">
-      <input id="recordModeToggle" type="checkbox" />
-      Remember values I type into fields the profile above doesn't cover
-    </label>
-    <p class="hint">
-      When on, typing into a field with no profile match saves that value (per website) so
-      "Fill this page" recalls it automatically next time. Off disables this capture entirely.
-    </p>
+    <section>
+      <h2>Record mode</h2>
+      <label class="toggleLabel">
+        <input id="recordModeToggle" type="checkbox" />
+        Remember values I type into fields the profile above doesn't cover
+      </label>
+      <p class="hint">
+        When on, typing into a field with no profile match saves that value (per website) so "Fill this page" recalls it
+        automatically next time. Passwords, payment cards, one-time codes and ID numbers are never remembered.
+      </p>
+    </section>
 
-    <h2>Learned fields</h2>
-    <div id="learnedList"></div>
-    <div id="learnedActions">
-      <button id="clearLearnedBtn" type="button">Clear all learned fields</button>
-    </div>
+    <section>
+      <h2>Learned fields</h2>
+      <div id="learnedList"></div>
+      <div class="actions">
+        <button id="clearLearnedBtn" type="button">Clear all learned fields</button>
+      </div>
+    </section>
 
     <script src="options.js"></script>
   </body>

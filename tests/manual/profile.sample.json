@@ -1,0 +1,17 @@
+{
+  "personal": {
+    "firstName": "Jane",
+    "lastName": "Tester",
+    "email": "jane.tester@example.com",
+    "phone": "+1-555-010-0199",
+    "birthday": "1992-04-18",
+    "gender": "Female",
+    "addressLine1": "100 Test Street",
+    "city": "Portland",
+    "state": "OR",
+    "postalCode": "97201",
+    "country": "United States"
+  },
+  "work": { "company": "Example Corp", "jobTitle": "QA Engineer" },
+  "links": { "linkedin": "https://linkedin.com/in/jane-tester", "github": "https://github.com/jane-tester" }
+}

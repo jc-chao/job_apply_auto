@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="shot.css">
+<script src="demo-profile.js"></script>
+<script>
+  // Custom questions this site asked before; record mode remembered the answers.
+  DEMO.learned = [
+    { labelText: "How did you hear about us?", attrText: "heard", value: "A friend at work" },
+    { labelText: "Dietary requirements", attrText: "diet", value: "Vegetarian" },
+  ];
+</script>
+<script src="demo-harness.js"></script>
+</head><body>
+<div class="caption">
+  <h1>Fill any form in one click</h1>
+  <p>Sign-ups, registrations, applications &mdash; matched to your profile, never submitted for you.</p>
+</div>
+<div class="window">
+  <div class="chrome-bar"><i></i><i></i><i></i><div class="url">riverside-makers.example/workshops/register</div><div class="ext"><img src="icon.svg" alt=""></div></div>
+  <div class="page">
+    <h2>Workshop registration</h2>
+    <p class="sub">Intro to Woodturning &middot; Saturday, 10:00</p>
+    <form class="demo">
+      <label>First name <input id="fn" name="first_name"></label>
+      <label>Last name <input id="ln" name="last_name"></label>
+      <label>Email address <input id="em" type="email"></label>
+      <label>Mobile phone <input id="ph"></label>
+      <label>Date of birth <input id="dob" type="date"></label>
+      <label>Company <input id="co"></label>
+      <label>How did you hear about us? <input id="heard"></label>
+      <label>Dietary requirements <input id="diet"></label>
+      <label class="wide">Anything we should know? <textarea id="notes"></textarea></label>
+    </form>
+    <div class="legend"><span style="--c:#2e7d32">From your profile</span><span style="--c:#1565c0">Remembered for this site</span></div>
+  </div>
+  <iframe class="popup" src="../build/popup.html"></iframe>
+</div>
+<script>
+  // Run the real field-map.js + content.js once the popup is listening.
+  document.querySelector("iframe.popup").addEventListener("load", () => {
+    const fm = document.createElement("script");
+    fm.src = "../../extension/field-map.js";
+    fm.onload = () => {
+      const c = document.createElement("script");
+      c.src = "../../extension/content.js";
+      document.body.appendChild(c);
+    };
+    document.body.appendChild(fm);
+  });
+</script>
+</body></html>
